@@ -1,13 +1,18 @@
 # shoppeeeee
 
-โปรเจ็กต์ตลาดออนไลน์ท้องถิ่น — เตรียมการปรับเป็น Laravel + Inertia (Vue3) + TailwindCSS
+โปรเจ็กต์ตลาดออนไลน์ท้องถิ่น — Laravel + Inertia (Vue3) + Tailwind (scaffold)
 
-คำอธิบายสั้น ๆ:
-- เป้าหมาย: ระบบขายของออนไลน์เจาะกลุ่มท้องถิ่น, mobile-first, ภาษาไทยครบถ้วน
-- Branch สำหรับพัฒนา: dev/laravel-init
+สรุปเร็ว:
+- สาขาพัฒนา: dev/laravel-init
+- Branch นี้เป็น scaffold เบื้องต้น (Docker compose, nginx, php container, db, redis, websockets container)
 
-คำแนะนำสำหรับเจ้าของ repo:
-1. ไฟล์นี้เป็น commit แรก เพื่อให้ผู้พัฒนาสามารถสร้าง branch และ push โค้ดได้
-2. หากต้องการให้ผู้พัฒนาสามารถ push ให้ทันที กรุณาเชิญเป็น collaborator (write access)
+วิธีรันแบบ dev (Docker):
+1. คัดลอกไฟล์ตัวอย่าง env: cp .env.example .env
+2. ปรับค่า .env ตามต้องการ
+3. รัน: docker compose up -d --build
+4. เข้าคอนเทนเนอร์ app: docker compose exec app sh
+5. รัน: composer install
+6. สรางคีย์: php artisan key:generate
+7. รัน migration และ seed: php artisan migrate --seed
 
-หลังจากไฟล์นี้ถูก commit ผม/ทีมงานจะสร้าง branch `dev/laravel-init` และ push โค้ดโปรเจ็กต์เริ่มต้น (scaffold) พร้อม Docker Compose, migrations, seeders และหน้า UI เบื้องต้น
+หมายเหตุ: โค้ดแอป Laravel ยังไม่ถูกรวมใน commit นี้ — ผมจะ push โค้ดโปรเจ็กต์ (migrations, controllers, frontend) ลงไปในสาขา dev/laravel-init ในรอบถัดไป ภายใน 24 ชม.
