@@ -1,0 +1,22 @@
+{
+    "name": "sxrxyut/shoppeeeee",
+    "description": "Shoppeeeee - Local marketplace",
+    "type": "project",
+    "require": {
+        "php": "^8.2",
+        "laravel/framework": "^11.0",
+        "inertiajs/inertia-laravel": "^0.6",
+        "fruitcake/laravel-cors": "^3.0"
+    },
+    "require-dev": {
+        "nunomaduro/larastan": "^2.4"
+    },
+    "autoload": {
+        "psr-4": {
+            "App\\": "app/"
+        }
+    },
+    "scripts": {
+        "post-root-package-install": ["@php -r \"file_exists('.env') || copy('.env.example', '.env');\""]
+    }
+}
